@@ -1,11 +1,11 @@
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog')
-let items=[],term=current,dark=false,manage=false,editing
+let items=[],term=current,dark=false,student='',manage=false,editing
 function button(parent,text,title,fn){
  const b=document.createElement('button')
  b.textContent=text;b.title=title;b.onclick=fn;parent.append(b);return b
 }
 function save(){
- chrome.storage.local.set({items,term,dark}).catch(()=>alert('Could not save changes. Check Chrome storage.'))
+ chrome.storage.local.set({items,term,dark,student}).catch(()=>alert('Could not save changes. Check Chrome storage.'))
  render()
 }
 function launch(rows){
@@ -32,6 +32,7 @@ document.querySelector('form').onsubmit=e=>{
 }
 function render(){
  document.body.classList.toggle('dark',dark)
+ $('hello').textContent=(student?'Hi, '+student+'!':'Hi! Add your name ✎')+' · '+new Date().toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})
  $('theme').textContent=dark?'☀':'☾'
  $('manage').textContent=manage?'Done':'Manage'
  const terms=new Set([current,all,...items.map(x=>x.term)])
@@ -68,9 +69,12 @@ function render(){
 }
 chrome.storage.local.get(null).then(data=>{
  items=data.items??[['eClass','https://eclass.yorku.ca/'],['York Libraries','https://www.library.yorku.ca/'],['York University','https://www.yorku.ca/']].map(([name,url],i)=>({name,url,folder:i===2?'Campus':'Academics',term:all,star:i===0}))
- term=data.term??current;dark=data.dark??false
- $('hello').textContent='Hi, Sana! · '+new Date().toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})
+ term=data.term??current;dark=data.dark??false;student=data.student??''
  $('term').onchange=e=>{term=e.target.value;save()}
+ $('hello').onclick=()=>{
+ const n=prompt('What should York Hub call you?',student)
+ if(n!==null){student=n.trim().slice(0,30);save()}
+ }
  $('theme').onclick=()=>{dark=!dark;save()}
  $('manage').onclick=()=>{manage=!manage;render()}
  $('search').oninput=render

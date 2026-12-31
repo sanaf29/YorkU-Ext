@@ -13,6 +13,8 @@ button:hover{background:var(--wash)}
 .primary:hover{filter:brightness(1.13);background:var(--accent)}
 button:disabled{opacity:.55;cursor:default}
 #theme,.row button:last-child{margin-left:auto}
+#hello{border:0;padding:0;background:none;color:var(--muted);font-size:13px;font-weight:400;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#hello:hover{text-decoration:underline}
 #theme{font-size:21px;padding:4px 10px}
 .row+.row{margin-top:10px}
 select,#search,article button:first-child{flex:1}
