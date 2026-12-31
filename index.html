@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><title>York Hub</title><link rel=stylesheet href=style.css>
+<header><svg width="68" height="64" viewBox="0 0 80 74" aria-label="Mochi">
+<ellipse cx="39" cy="67" rx="28" ry="4" fill="#ccacc4"/>
+<path d="M8 48 Q12 14 39 14 T70 48 Q73 65 39 65 T8 48" fill="white" stroke="#513449" stroke-width="2"/>
+<path fill="#392745" d="M18 13H60V26Q39 19 18 26Z M2 13L39 1 77 13 39 22Z"/>
+<path stroke="#e69a31" stroke-width="3" d="M72 14v19"/>
+<path stroke="#382338" stroke-width="5" stroke-linecap="round" d="M27 40v3m23-3v3"/>
+<path stroke="#ffb7bf" stroke-width="5" stroke-linecap="round" d="M18 47h5m31 0h5"/>
+<path d="M35 46q4 5 8 0" fill="none" stroke="#382338" stroke-width="2"/></svg>
+<div><h1>York Hub</h1><span id="hello"></span></div><button id="theme" title="Switch theme">☾</button></header>
+<main>
+<div class="row"><input id="search" type="search" placeholder="Search shortcuts or courses…" aria-label="Search"><button class="primary" id="add">＋ Add</button></div>
+<div class="row"><select id="term" aria-label="View semester"></select><button id="manage">Manage</button></div>
+<div id="list"></div>
+</main>
+<footer><button id="daily" class="primary">★ Open daily tabs</button></footer>
+<dialog><form>
+<div class="row"><h2 id="heading"></h2><button type="button" id="close" aria-label="Close">✕</button></div>
+<label>Shortcut name<input id="name" required maxlength="60" placeholder="Lecture notes"></label>
+<label>Website<input id="url" type="url" required placeholder="https://"></label>
+<label>Folder or course<input id="folder" list="folders" required maxlength="40" placeholder="EECS 3101"></label><datalist id="folders"></datalist>
+<label>Semester<input id="semester" list="terms" required maxlength="35"></label><datalist id="terms"></datalist>
+<label><input type="checkbox" id="star"> Include in daily tabs</label>
+<p>Use the permanent page URL. Never paste login codes or sign-in links.</p>
+<button class="primary">Save shortcut</button>
+</form></dialog>
+<script src="model.js"></script><script src="app.js"></script>

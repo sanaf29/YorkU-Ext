@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"York Hub","version":"1.0.0","permissions":["storage"],"action":{"default_popup":"index.html","default_title":"York Hub"},"commands":{"_execute_action":{"suggested_key":{"default":"Ctrl+Shift+Y","mac":"Command+Shift+Y"}}}}
